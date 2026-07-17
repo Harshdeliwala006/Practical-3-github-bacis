@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/4d5b6b9b0b.js" crossorigin="anonymous"></script>
+    <style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+    }
+
+    body{
+    background:#09090f;
+    color:white;
+    overflow-x:hidden;
+    }
+
+    .bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(45deg,#6C63FF,#00E5FF,#FF4ECD);
+    background-size:400%;
+    animation:gradient 12s infinite;
+    filter:blur(120px);
+    opacity:.5;
+    z-index:-1;
+    }
+
+    @keyframes gradient{
+    0%{background-position:0%}
+    50%{background-position:100%}
+    100%{background-position:0%}
+    }
+
+    nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 10%;
+    }
+
+    nav ul{
+    display:flex;
+    gap:40px;
+    list-style:none;
+    }
+
+    nav a{
+    color:white;
+    text-decoration:none;
+    }
+
+    button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:#00E5FF;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    }
+
+    button:hover{
+    transform:scale(1.1);
+    }
+
+    .hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:90px 10%;
+    min-height:80vh;
+    }
+
+    .left{
+    width:50%;
+    }
+
+    .left h1{
+    font-size:65px;
+    margin-bottom:20px;
+    }
+
+    .left p{
+    font-size:18px;
+    line-height:30px;
+    margin-bottom:30px;
+    }
+
+    .right{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:40%;
+    }
+
+    .glass{
+    background:rgba(255,255,255,.1);
+    padding:50px;
+    border-radius:25px;
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.2);
+    text-align:center;
+    animation:float 3s infinite ease-in-out;
+    }
+
+    .glass i{
+    font-size:60px;
+    color:#00E5FF;
+    margin-bottom:20px;
+    }
+
+    .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    padding:50px 10%;
+    }
+
+    .card{
+    background:rgba(255,255,255,.08);
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    transition:.4s;
+    }
+
+    .card:hover{
+    transform:translateY(-10px);
+    background:rgba(255,255,255,.15);
+    }
+
+    .card i{
+    font-size:45px;
+    color:#00E5FF;
+    margin-bottom:15px;
+    }
+
+    @keyframes float{
+    0%,100%{
+    transform:translateY(0);
+    }
+    50%{
+    transform:translateY(-20px);
+    }
+    }
+
+    @media(max-width:900px){
+
+    .hero{
+    flex-direction:column;
+    text-align:center;
+    }
+
+    .left,
+    .right{
+    width:100%;
+    }
+
+    .left h1{
+    font-size:45px;
+    }
+
+    nav ul{
+    display:none;
+    }
+
+    }
+    </style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<nav>
+    <h2>FutureX</h2>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+    <button>Get Started</button>
+</nav>
+
+<section class="hero">
+
+    <div class="left">
+        <h1>Create Beautiful Websites</h1>
+
+        <p>
+            Modern UI, smooth animations, responsive layout and
+            premium design using only HTML, CSS & JavaScript.
+        </p>
+
+        <button>Explore Now</button>
+
+    </div>
+
+    <div class="right">
+
+        <div class="glass">
+
+            <i class="fa-solid fa-code"></i>
+
+            <h3>Web Development</h3>
+
+            <p>Create modern responsive websites.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+<i class="fa-solid fa-bolt"></i>
+<h3>Fast</h3>
+<p>Optimized performance.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-mobile-screen"></i>
+<h3>Responsive</h3>
+<p>Looks amazing on every device.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-palette"></i>
+<h3>Creative</h3>
+<p>Beautiful modern UI design.</p>
+</div>
+
+</section>
+
+<script>
+    const button=document.querySelector("button");
+
+    button.addEventListener("click",()=>{
+
+    button.innerHTML="Welcome 🚀";
+
+    setTimeout(()=>{
+    button.innerHTML="Get Started";
+    },2000);
+
+    });
+</script>
+</body>
+</html>
